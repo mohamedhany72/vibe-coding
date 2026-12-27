@@ -1,0 +1,3059 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-lang="both" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vibe Coding Workshop</title>
+    <meta
+      name="description"
+      content="Follow-along steps, prompts, skill files and tool links for the Vibe Coding Workshop, in English and Arabic."
+    />
+    <meta name="theme-color" content="#001633" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23001633'/%3E%3Cpath d='M7 8h18v12H15l-5 5v-5H7z' fill='%23ffab40'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/montserrat.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        try {
+          var l = localStorage.getItem("vc-lang"),
+            t = localStorage.getItem("vc-theme"),
+            r = localStorage.getItem("vc-role");
+          if (/^(both|en|ar)$/.test(l)) d.dataset.lang = l;
+          if (/^(dark|light)$/.test(t)) d.dataset.theme = t;
+          if (/^[ab]$/.test(r)) d.dataset.role = r;
+        } catch (e) {}
+        if (d.dataset.lang === "ar") {
+          d.lang = "ar";
+          d.dir = "rtl";
+        }
+      })();
+    </script>
+    <style>
+      @font-face {
+        font-family: Montserrat;
+        src: url(assets/fonts/montserrat.woff2) format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: Alexandria;
+        src: url(assets/fonts/alexandria-ar.woff2) format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+        unicode-range:
+          U+0600-06FF, U+0750-077F, U+200C-200E, U+2010-2011, U+FB50-FDFF,
+          U+FE70-FEFC;
+      }
+      :root {
+        --bg: #001633;
+        --raise: #06234a;
+        --line: #1f4270;
+        --ink: #fff;
+        --soft: #c3d3e8;
+        --hot: #ffab40;
+        --hot-t: #ffab40;
+        --cool: #8ad6e8;
+        --cool-t: #8ad6e8;
+        --on: #001633;
+        color-scheme: dark;
+      }
+      [data-theme="light"] {
+        --bg: #fff;
+        --raise: #eef5fb;
+        --line: #c2d3e5;
+        --ink: #001633;
+        --soft: #3a5272;
+        --hot: #ffab40;
+        --hot-t: #9a4d00;
+        --cool: #0b6f86;
+        --cool-t: #0b6f86;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 7.5rem;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          500 1.0625rem/1.6 Montserrat,
+          Alexandria,
+          system-ui,
+          sans-serif;
+      }
+      [lang="ar"] {
+        font-family: Alexandria, Montserrat, system-ui, sans-serif;
+        line-height: 1.8;
+      }
+      [data-lang="en"] .a,
+      [data-lang="en"] .sep,
+      [data-lang="ar"] .e,
+      [data-lang="ar"] .sep {
+        display: none !important;
+      }
+      .bi {
+        display: grid;
+        gap: 0.35rem 2.5rem;
+        margin: 0 0 1rem;
+      }
+      .bi > * {
+        margin: 0;
+        min-width: 0;
+      }
+      [data-lang="both"] .bi > .a {
+        color: var(--soft);
+      }
+      @media (min-width: 820px) {
+        [data-lang="both"] .bi:not(.stack) {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      p {
+        overflow-wrap: break-word;
+      }
+      h1,
+      h2,
+      h3 {
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+        line-height: 1.05;
+        font-weight: 800;
+        margin: 0 0 1.5rem;
+        letter-spacing: -0.02em;
+      }
+      h1 .e,
+      h1 .a {
+        display: block;
+      }
+      h1 .a {
+        letter-spacing: 0;
+        line-height: 1.35;
+      }
+      [data-lang="both"] h1 .a {
+        font-size: 0.6em;
+        color: var(--hot-t);
+        margin-top: 0.4rem;
+      }
+      h2 {
+        font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+        line-height: 1.2;
+        font-weight: 800;
+        margin: 0 0 1rem;
+      }
+      h2 [lang="ar"] {
+        line-height: 1.45;
+      }
+      h3 {
+        font-size: 1.375rem;
+        line-height: 1.35;
+        font-weight: 700;
+      }
+      h4 {
+        font-size: 1rem;
+        margin: 0 0 0.35rem;
+        color: var(--hot-t);
+        font-weight: 700;
+      }
+      .lead {
+        font-size: 1.1875rem;
+      }
+      .small {
+        font-size: 0.9375rem;
+        color: var(--soft);
+      }
+      a {
+        color: var(--cool-t);
+      }
+      :focus-visible {
+        outline: 3px solid var(--cool);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      .skip {
+        position: absolute;
+        inset-inline-start: 1rem;
+        top: -6rem;
+        background: var(--hot);
+        color: var(--on);
+        padding: 0.6rem 1rem;
+        z-index: 9;
+      }
+      .skip:focus {
+        top: 1rem;
+      }
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar,
+      .top nav,
+      main,
+      footer {
+        width: min(100% - 2.5rem, 72rem);
+        margin-inline: auto;
+      }
+      .bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding-block: 0.6rem 0.25rem;
+      }
+      .brand {
+        font-weight: 800;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 1.0625rem;
+        white-space: nowrap;
+      }
+      .ctl {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+      }
+      .seg {
+        display: flex;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        direction: ltr;
+      }
+      .seg button {
+        background: none;
+        border: 0;
+        padding: 0.35rem 0.7rem;
+        min-height: 40px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .seg button + button {
+        border-left: 1px solid var(--line);
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--hot);
+        color: var(--on);
+      }
+      .seg button:focus-visible {
+        outline-offset: -3px;
+      }
+      .theme {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      [data-theme="dark"] .moon,
+      [data-theme="light"] .sun {
+        display: none;
+      }
+      .top nav {
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .top nav ul {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .top nav a {
+        display: block;
+        padding: 0.45rem 0 0.6rem;
+        color: var(--soft);
+        text-decoration: none;
+        white-space: nowrap;
+        font-size: 0.9375rem;
+        font-weight: 600;
+      }
+      .top nav a:hover {
+        color: var(--ink);
+      }
+      .prog {
+        height: 4px;
+        margin-bottom: -1px;
+      }
+      .prog i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: var(--hot);
+        transition: width 0.4s;
+      }
+      section {
+        padding-block: 4.5rem 0;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin: 0 0 1rem;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.5rem 1.1rem;
+        border-radius: 8px;
+        border: 2px solid var(--hot);
+        background: var(--hot);
+        color: var(--on);
+        font-weight: 700;
+        font-size: 1rem;
+        line-height: 1.4;
+        text-decoration: none;
+        gap: 0.35rem;
+        text-align: center;
+      }
+      .btn:hover {
+        filter: brightness(1.08);
+      }
+      .btn.line {
+        background: none;
+        color: var(--ink);
+        border-color: var(--line);
+      }
+      .btn.line:hover {
+        border-color: var(--hot);
+        filter: none;
+      }
+      .btn.big {
+        min-height: 54px;
+        padding-inline: 1.6rem;
+        font-size: 1.125rem;
+      }
+      .hero {
+        display: grid;
+        gap: 3rem;
+        align-items: center;
+        padding-block: clamp(2.5rem, 7vw, 5.5rem) 1rem;
+      }
+      @media (min-width: 900px) {
+        .hero {
+          grid-template-columns: 1.15fr 1fr;
+        }
+      }
+      .demo {
+        position: relative;
+        padding: 0 0 0 2.5rem;
+        max-width: 30rem;
+        width: 100%;
+        justify-self: center;
+      }
+      .say {
+        position: relative;
+        z-index: 1;
+        margin: 0 2.5rem -1.5rem -2.5rem;
+        background: var(--cool);
+        color: #fff;
+        padding: 1rem 1.25rem;
+        border-radius: 18px 18px 18px 3px;
+        font-weight: 600;
+      }
+      [data-theme="dark"] .say {
+        color: var(--on);
+      }
+      .say span {
+        display: block;
+      }
+      .win {
+        background: #f7ead7;
+        color: #3b2314;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 6px solid var(--line);
+        font-size: 1rem;
+      }
+      .p1 {
+        background: #5b341c;
+        color: #fdf3e4;
+        padding: 2.6rem 1.25rem 1.2rem;
+      }
+      .p1 b {
+        display: block;
+        font-size: 2.5rem;
+        line-height: 1.3;
+      }
+      .p2 {
+        list-style: none;
+        margin: 0;
+        padding: 0.75rem 1.25rem;
+      }
+      .p2 li {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.45rem 0;
+        border-bottom: 1px dashed #cbb193;
+      }
+      .p2 li:last-child {
+        border: 0;
+      }
+      .p2 i {
+        font-style: normal;
+        font-weight: 700;
+      }
+      .p3 {
+        margin: 0.25rem 1.25rem 1.25rem;
+        background: #136c3f;
+        color: #fff;
+        text-align: center;
+        padding: 0.6rem;
+        border-radius: 8px;
+        font-weight: 700;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .p1,
+        .p2,
+        .p3 {
+          animation: in 0.5s both;
+        }
+        .p1 {
+          animation-delay: 0.7s;
+        }
+        .p2 {
+          animation-delay: 1.2s;
+        }
+        .p3 {
+          animation-delay: 1.7s;
+        }
+        @keyframes in {
+          from {
+            opacity: 0;
+            clip-path: inset(0 0 100% 0);
+          }
+          to {
+            opacity: 1;
+            clip-path: inset(0);
+          }
+        }
+      }
+      .count {
+        color: var(--soft);
+        margin: 0 0 2rem;
+      }
+      .count .n {
+        color: var(--hot-t);
+      }
+      [data-lang="both"] .count {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .steps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .step {
+        display: grid;
+        grid-template-columns: 3.25rem minmax(0, 1fr);
+        gap: 0 1.5rem;
+        position: relative;
+        padding-bottom: 3.25rem;
+      }
+      .step:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: calc(1.625rem - 1px);
+        top: 3.25rem;
+        bottom: 0;
+        width: 2px;
+        background: var(--line);
+      }
+      .num {
+        width: 3.25rem;
+        height: 3.25rem;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 1.375rem;
+        border: 2px solid var(--hot);
+        color: var(--hot-t);
+        background: var(--bg);
+      }
+      .step.ok .num {
+        background: var(--hot);
+        color: var(--on);
+      }
+      .step .body > h3 {
+        margin: 0.6rem 0 1rem;
+      }
+      @media (max-width: 560px) {
+        .step {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .step::before {
+          display: none;
+        }
+        .num {
+          width: 2.75rem;
+          height: 2.75rem;
+        }
+      }
+      .body ul,
+      .body ol {
+        padding-inline-start: 1.4rem;
+      }
+      .body li {
+        margin-block: 0.25rem;
+      }
+      .done {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        min-height: 44px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      input[type="checkbox"] {
+        width: 1.4rem;
+        height: 1.4rem;
+        accent-color: var(--hot);
+        flex: none;
+        margin: 0;
+      }
+      .bubble {
+        background: var(--raise);
+        border: 2px solid var(--cool);
+        border-radius: 18px 18px 18px 3px;
+        padding: 1.1rem 1.25rem;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        color: var(--ink) !important;
+      }
+      .bubble[dir="rtl"] {
+        border-radius: 18px 18px 3px 18px;
+      }
+      .bubble .txt {
+        margin: 0;
+        flex: 1;
+      }
+      .cmd {
+        color: var(--hot-t);
+        font-weight: 700;
+      }
+      html:not([data-role="b"]) .role-b-only {
+        display: none;
+      }
+      .prompts {
+        margin-block: 1rem 1.25rem;
+      }
+      .note {
+        border: 1px solid var(--line);
+        background: var(--raise);
+        border-radius: 8px;
+        padding: 1rem 1.15rem 0.01rem;
+        margin-bottom: 1rem;
+      }
+      html:not([data-role="a"]) .only-a,
+      html:not([data-role="b"]) .only-b,
+      [data-role="a"] .not-a.hid {
+        display: none;
+      }
+      .roles {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+        gap: 0.9rem;
+        margin-bottom: 1rem;
+      }
+      .roles button {
+        background: none;
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        padding: 1.1rem;
+        text-align: start;
+      }
+      .roles button > * {
+        display: block;
+      }
+      .roles strong {
+        font-size: 1.1875rem;
+      }
+      .roles button > span {
+        color: var(--soft);
+      }
+      .roles button:hover {
+        border-color: var(--hot);
+      }
+      .roles button[aria-pressed="true"] {
+        background: var(--hot);
+        border-color: var(--hot);
+        color: var(--on);
+      }
+      .roles button[aria-pressed="true"] > span {
+        color: var(--on);
+      }
+      .parts,
+      .rest,
+      .lim {
+        margin: 0 0 1rem;
+      }
+      .parts > div {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr);
+        gap: 1rem;
+        padding: 0.8rem 0;
+        border-top: 1px solid var(--line);
+      }
+      .parts dt {
+        font-weight: 800;
+        color: var(--hot-t);
+      }
+      .parts dd {
+        margin: 0;
+      }
+      .parts .bi,
+      .rest .bi,
+      .lim .bi {
+        margin: 0;
+      }
+      .parts q {
+        display: block;
+        color: var(--cool-t);
+        font-weight: 600;
+      }
+      [data-lang="both"] .parts .bi {
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 820px) {
+        [data-lang="both"] .parts .bi {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .parts > div {
+          grid-template-columns: 1fr;
+          gap: 0.25rem;
+        }
+      }
+      .url {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+      code {
+        font:
+          600 0.9375rem/1.5 ui-monospace,
+          Consolas,
+          monospace;
+        background: var(--raise);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0.5rem 0.7rem;
+        overflow-wrap: anywhere;
+        text-align: left;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        margin: 0 0 1rem;
+      }
+      details + details {
+        border-top: 0;
+        margin-top: -1rem;
+      }
+      summary {
+        cursor: pointer;
+        padding: 0.85rem 0;
+        font-weight: 700;
+        min-height: 44px;
+      }
+      .skillform {
+        margin-bottom: 1.25rem;
+      }
+      .fld {
+        display: grid;
+        grid-template-columns: 9rem minmax(0, 1fr) auto;
+        gap: 0.75rem;
+        align-items: center;
+        margin-bottom: 0.75rem;
+        font-weight: 700;
+      }
+      @media (max-width: 700px) {
+        .fld {
+          grid-template-columns: 1fr;
+          justify-items: start;
+        }
+      }
+      .rules label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 0.4rem;
+        color: var(--ink);
+      }
+      textarea {
+        width: 100%;
+        font:
+          500 1rem/1.7 Montserrat,
+          Alexandria,
+          sans-serif;
+        background: var(--raise);
+        color: var(--ink);
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        padding: 0.8rem;
+        resize: vertical;
+        margin-bottom: 0.6rem;
+        display: block;
+      }
+      .check {
+        list-style: none;
+        padding: 0 !important;
+        margin: 0 0 1rem;
+      }
+      .check li {
+        border-top: 1px solid var(--line);
+        margin: 0 !important;
+      }
+      .check label {
+        display: flex;
+        gap: 0.9rem;
+        align-items: flex-start;
+        padding: 0.8rem 0;
+        cursor: pointer;
+      }
+      .check .bi {
+        margin: 0;
+        flex: 1;
+      }
+      .sk {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .sk > li {
+        display: grid;
+        gap: 0.5rem 2rem;
+        padding: 1.5rem 0 0.75rem;
+        border-top: 1px solid var(--line);
+      }
+      @media (min-width: 820px) {
+        .sk > li {
+          grid-template-columns: 16rem minmax(0, 1fr);
+        }
+      }
+      .sk h3 {
+        margin: 0;
+        text-align: start;
+      }
+      .by {
+        margin: 0;
+        color: var(--soft);
+      }
+      .gang {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 12px;
+        margin: 0 0 2.5rem;
+      }
+      .tools {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 2.5rem;
+        display: grid;
+        grid-template-columns: repeat(
+          auto-fill,
+          minmax(min(100%, 12.5rem), 1fr)
+        );
+        gap: 1.75rem 1.5rem;
+      }
+      .tools a {
+        display: block;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .tools img {
+        border-radius: 50%;
+        border: 3px solid var(--hot);
+        display: block;
+        margin-bottom: 0.7rem;
+      }
+      .tools strong {
+        font-size: 1.1875rem;
+        text-decoration: underline;
+        text-decoration-color: var(--line);
+        text-underline-offset: 4px;
+        text-decoration-thickness: 2px;
+      }
+      .tools a:hover strong {
+        text-decoration-color: var(--hot);
+      }
+      .tools .bi {
+        margin: 0.2rem 0 0;
+        font-size: 1rem;
+        color: var(--soft);
+      }
+      @media (max-width: 480px) {
+        .tools a {
+          display: grid;
+          grid-template-columns: 88px 1fr;
+          column-gap: 1rem;
+          align-content: center;
+        }
+        .tools img {
+          grid-row: 1/3;
+          margin: 0;
+        }
+        .tools strong {
+          align-self: end;
+        }
+      }
+      .rest > div {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 1.25rem;
+        padding: 1rem 0;
+        border-top: 1px solid var(--line);
+      }
+      .rest dt {
+        font-size: 1.1875rem;
+        font-weight: 700;
+      }
+      .rest dd {
+        margin: 0;
+      }
+      .rest dd strong {
+        display: block;
+        color: var(--hot-t);
+        font-size: 1.1875rem;
+        text-align: start;
+      }
+      .lim {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+        gap: 1.75rem 2.5rem;
+        margin-bottom: 3.5rem;
+      }
+      .lim dt {
+        font-weight: 800;
+        font-size: 1.1875rem;
+      }
+      .lim dt .e,
+      [data-lang="ar"] .lim dt .a {
+        color: var(--hot-t);
+      }
+      .lim dd {
+        margin: 0.25rem 0 0;
+      }
+      .inch {
+        font-size: 1.625rem;
+      }
+      .inc {
+        border-top: 1px solid var(--line);
+        padding: 1.75rem 0;
+      }
+      .inc > h3 {
+        margin: 0 0 0.25rem;
+      }
+      .wa {
+        display: grid;
+        gap: 1rem 2.5rem;
+        margin-bottom: 0.5rem;
+      }
+      @media (min-width: 820px) {
+        .wa {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        margin-top: 4.5rem;
+        padding-block: 2rem 3rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: space-between;
+        align-items: center;
+      }
+      footer p {
+        margin: 0;
+      }
+      .toast {
+        position: fixed;
+        inset-inline: 0;
+        bottom: 1.25rem;
+        margin: auto;
+        width: fit-content;
+        max-width: calc(100% - 2rem);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 0.75rem 1.2rem;
+        border-radius: 8px;
+        font-weight: 700;
+        visibility: hidden;
+        opacity: 0;
+        transition: opacity 0.2s;
+        z-index: 9;
+      }
+      .toast.on {
+        visibility: visible;
+        opacity: 1;
+      }
+      @media (max-width: 560px) {
+        .demo {
+          padding-left: 1rem;
+        }
+        .say {
+          margin: 0 1rem -1.5rem -1rem;
+        }
+        .lead {
+          font-size: 1.0625rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+      @media print {
+        .top,
+        .toast,
+        .btn {
+          display: none !important;
+        }
+      }
+
+      [data-lang="ar"] .tools strong,
+      [data-lang="ar"] .rest dd strong,
+      [data-lang="ar"] .sk h3 {
+        text-align: right;
+      }
+      .tools strong {
+        display: block;
+      }
+      [data-lang="both"] .tools .a,
+      [data-lang="both"] .lim .a {
+        text-align: left;
+      }
+      textarea {
+        field-sizing: content;
+        min-height: 13rem;
+      }
+      bdi {
+        white-space: nowrap;
+      }
+      @media (min-width: 820px) {
+        [data-lang="both"] .rest .bi {
+          gap: 0.35rem 1.25rem;
+        }
+      }
+      @media (max-width: 379px) {
+        .bar,
+        .top nav,
+        main,
+        footer {
+          width: calc(100% - 1.5rem);
+        }
+        .bar {
+          gap: 0.4rem;
+        }
+        .brand {
+          font-size: 0.875rem;
+        }
+        .seg button {
+          padding-inline: 0.45rem;
+          font-size: 0.875rem;
+        }
+        .ctl {
+          gap: 0.35rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#steps"
+      ><span class="e" lang="en" dir="ltr">Skip to the steps</span
+      ><span class="sep" aria-hidden="true"> / </span
+      ><span class="a" lang="ar" dir="rtl">روح للخطوات</span></a
+    >
+    <header class="top">
+      <div class="bar">
+        <a class="brand" href="#top" dir="ltr">Vibe Coding</a>
+        <div class="ctl">
+          <div class="seg" role="group" aria-label="Language">
+            <button
+              type="button"
+              data-setlang="both"
+              aria-label="English and Arabic"
+            >
+              EN + ع</button
+            ><button type="button" data-setlang="en" aria-label="English">
+              EN</button
+            ><button type="button" data-setlang="ar" aria-label="العربية">
+              ع
+            </button>
+          </div>
+          <button class="theme" type="button" aria-label="Switch theme">
+            <svg
+              class="sun"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+              <path
+                d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              /></svg
+            ><svg
+              class="moon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"
+                fill="currentColor"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <nav aria-label="Sections">
+        <ul>
+          <li>
+            <a href="#steps"
+              ><span class="e" lang="en" dir="ltr">Steps</span
+              ><span class="sep" aria-hidden="true"> / </span
+              ><span class="a" lang="ar" dir="rtl">الخطوات</span></a
+            >
+          </li>
+          <li>
+            <a href="#prompts"
+              ><span class="e" lang="en" dir="ltr">Prompts</span
+              ><span class="sep" aria-hidden="true"> / </span
+              ><span class="a" lang="ar" dir="rtl">الطلبات</span></a
+            >
+          </li>
+          <li>
+            <a href="#skills"
+              ><span class="e" lang="en" dir="ltr">Skills</span
+              ><span class="sep" aria-hidden="true"> / </span
+              ><span class="a" lang="ar" dir="rtl">المهارات</span></a
+            >
+          </li>
+          <li>
+            <a href="#tools"
+              ><span class="e" lang="en" dir="ltr">Tools</span
+              ><span class="sep" aria-hidden="true"> / </span
+              ><span class="a" lang="ar" dir="rtl">الأدوات</span></a
+            >
+          </li>
+          <li>
+            <a href="#restaurant"
+              ><span class="e" lang="en" dir="ltr">How apps work</span
+              ><span class="sep" aria-hidden="true"> / </span
+              ><span class="a" lang="ar" dir="rtl">التطبيق بيشتغل إزاي</span></a
+            >
+          </li>
+          <li>
+            <a href="#limits"
+              ><span class="e" lang="en" dir="ltr">Limits</span
+              ><span class="sep" aria-hidden="true"> / </span
+              ><span class="a" lang="ar" dir="rtl">الحدود</span></a
+            >
+          </li>
+        </ul>
+      </nav>
+      <div
+        class="prog"
+        role="progressbar"
+        aria-label="Steps finished"
+        aria-valuemin="0"
+        aria-valuemax="10"
+        aria-valuenow="0"
+      >
+        <i></i>
+      </div>
+    </header>
+    <main id="top">
+      <div class="hero">
+        <div class="intro">
+          <h1>
+            <span class="e" lang="en" dir="ltr">Vibe Coding Workshop</span
+            ><span class="a" lang="ar" dir="rtl"
+              >ورشة <bdi>Vibe Coding</bdi></span
+            >
+          </h1>
+          <div class="bi stack lead">
+            <p class="e" lang="en" dir="ltr">
+              Follow these steps while we build together. You need a browser and
+              an idea. No code.
+            </p>
+            <p class="a" lang="ar" dir="rtl">
+              امشي مع الخطوات دي وإحنا بنبني سوا. محتاج متصفح وفكرة. من غير كود.
+            </p>
+          </div>
+          <div class="row">
+            <a class="btn big" href="#steps"
+              ><span class="e" lang="en" dir="ltr">Start step 1</span
+              ><span class="sep" aria-hidden="true"> / </span
+              ><span class="a" lang="ar" dir="rtl">ابدأ الخطوة الأولى</span></a
+            >
+          </div>
+        </div>
+        <div class="demo" aria-hidden="true">
+          <div class="say">
+            <span class="e" lang="en" dir="ltr"
+              >A website for a café in Cairo, with a menu and a WhatsApp
+              button.</span
+            ><span class="a" lang="ar" dir="rtl"
+              >موقع لكافيه في القاهرة، فيه منيو وزرار واتساب.</span
+            >
+          </div>
+          <div class="win" dir="rtl" lang="ar">
+            <div class="p1"><b>بُن</b><span>قهوة طازة كل يوم</span></div>
+            <ul class="p2">
+              <li><span>قهوة تركي</span><i>45 ج</i></li>
+              <li><span>لاتيه</span><i>70 ج</i></li>
+              <li><span>كيكة برتقال</span><i>55 ج</i></li>
+            </ul>
+            <div class="p3">اطلب على واتساب</div>
+          </div>
+        </div>
+      </div>
+      <section id="steps">
+        <h2 class="bi">
+          <span class="e" lang="en" dir="ltr">Build along</span
+          ><span class="a" lang="ar" dir="rtl">ابني معانا</span>
+        </h2>
+        <p class="count" aria-live="polite">
+          <span class="e" lang="en" dir="ltr"
+            ><b class="n">0</b> of 10 steps finished</span
+          ><span class="a" lang="ar" dir="rtl"
+            >خلصت <b class="n">0</b> من 10 خطوات</span
+          >
+        </p>
+        <ol class="steps">
+          <li class="step" id="step-1">
+            <div class="num" aria-hidden="true">1</div>
+            <div class="body">
+              <h3 class="bi">
+                <span class="e" lang="en" dir="ltr">Open the two tools</span
+                ><span class="a" lang="ar" dir="rtl">افتح الأداتين</span>
+              </h3>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">
+                  Sign in to Lovable and Replit with a free account. Don’t send
+                  anything yet: Lovable’s free plan gives you 5 build credits a
+                  day, and you need them for the next steps.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  سجّل دخول في Lovable و Replit بحساب مجاني. ما تبعتش حاجة
+                  دلوقتي: خطة Lovable المجانية بتديك 5 نقط بناء في اليوم،
+                  وهتحتاجهم في الخطوات الجاية.
+                </p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn"
+                  href="https://lovable.dev"
+                  target="_blank"
+                  rel="noopener"
+                  ><span class="e" lang="en" dir="ltr">Open Lovable</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl">افتح Lovable</span></a
+                ><a
+                  class="btn"
+                  href="https://replit.com"
+                  target="_blank"
+                  rel="noopener"
+                  ><span class="e" lang="en" dir="ltr">Open Replit</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl">افتح Replit</span></a
+                >
+              </div>
+              <label class="done"
+                ><input type="checkbox" data-save="step-1" /><span
+                  ><span class="e" lang="en" dir="ltr"
+                    >I finished this step</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >خلصت الخطوة دي</span
+                  ></span
+                ></label
+              >
+            </div>
+          </li>
+          <li class="step" id="step-2">
+            <div class="num" aria-hidden="true">2</div>
+            <div class="body">
+              <h3 class="bi">
+                <span class="e" lang="en" dir="ltr"
+                  >Know what a good prompt has</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >اعرف الطلب الكويس فيه إيه</span
+                >
+              </h3>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">
+                  Four parts. Here they are in the prompt you will send.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  أربع أجزاء. دي أمثلة عليهم من الطلب اللي هتبعته.
+                </p>
+              </div>
+              <dl class="parts">
+                <div>
+                  <dt>
+                    <span class="e" lang="en" dir="ltr">Who</span
+                    ><span class="sep" aria-hidden="true"> / </span
+                    ><span class="a" lang="ar" dir="rtl">لمين</span>
+                  </dt>
+                  <dd>
+                    <div class="bi stack">
+                      <p class="e" lang="en" dir="ltr">
+                        Who is it for?<q>a café in Cairo</q>
+                      </p>
+                      <p class="a" lang="ar" dir="rtl">
+                        الموقع ده لمين؟<q>كافيه في القاهرة</q>
+                      </p>
+                    </div>
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    <span class="e" lang="en" dir="ltr">What</span
+                    ><span class="sep" aria-hidden="true"> / </span
+                    ><span class="a" lang="ar" dir="rtl">إيه</span>
+                  </dt>
+                  <dd>
+                    <div class="bi stack">
+                      <p class="e" lang="en" dir="ltr">
+                        What does it do?<q
+                          >a menu with 6 items, prices, a WhatsApp button</q
+                        >
+                      </p>
+                      <p class="a" lang="ar" dir="rtl">
+                        بيعمل إيه؟<q>منيو فيها 6 أصناف وأسعار وزرار واتساب</q>
+                      </p>
+                    </div>
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    <span class="e" lang="en" dir="ltr">Look</span
+                    ><span class="sep" aria-hidden="true"> / </span
+                    ><span class="a" lang="ar" dir="rtl">الشكل</span>
+                  </dt>
+                  <dd>
+                    <div class="bi stack">
+                      <p class="e" lang="en" dir="ltr">
+                        How does it look?<q>one page, Arabic, right to left</q>
+                      </p>
+                      <p class="a" lang="ar" dir="rtl">
+                        شكله إيه؟<q>صفحة واحدة، بالعربي، من اليمين للشمال</q>
+                      </p>
+                    </div>
+                  </dd>
+                </div>
+                <div>
+                  <dt>
+                    <span class="e" lang="en" dir="ltr">Rules</span
+                    ><span class="sep" aria-hidden="true"> / </span
+                    ><span class="a" lang="ar" dir="rtl">القواعد</span>
+                  </dt>
+                  <dd>
+                    <div class="bi stack">
+                      <p class="e" lang="en" dir="ltr">
+                        What must it always do?<q
+                          >it must work well on phones</q
+                        >
+                      </p>
+                      <p class="a" lang="ar" dir="rtl">
+                        إيه اللي لازم يحصل دايمًا؟<q
+                          >لازم يشتغل كويس على الموبايل</q
+                        >
+                      </p>
+                    </div>
+                  </dd>
+                </div>
+              </dl>
+              <label class="done"
+                ><input type="checkbox" data-save="step-2" /><span
+                  ><span class="e" lang="en" dir="ltr"
+                    >I finished this step</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >خلصت الخطوة دي</span
+                  ></span
+                ></label
+              >
+            </div>
+          </li>
+          <li class="step" id="step-3">
+            <div class="num" aria-hidden="true">3</div>
+            <div class="body">
+              <h3 class="bi">
+                <span class="e" lang="en" dir="ltr"
+                  >Find a partner and pick a role</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >اختار زميلك واختار دورك</span
+                >
+              </h3>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">
+                  You will both build the same website. One of you uses a skill,
+                  the other doesn’t. Pick your role and this page will show your
+                  steps.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  هتبنوا نفس الموقع. واحد فيكم هيستخدم مهارة والتاني لأ. اختار
+                  دورك والصفحة هتوريك خطواتك.
+                </p>
+              </div>
+              <div class="roles" role="group" aria-label="Your role">
+                <button type="button" data-role="a" aria-pressed="false">
+                  <strong
+                    ><span class="e" lang="en" dir="ltr">Student A</span
+                    ><span class="sep" aria-hidden="true"> / </span
+                    ><span class="a" lang="ar" dir="rtl">الطالب أ</span></strong
+                  ><span
+                    ><span class="e" lang="en" dir="ltr">Without the skill</span
+                    ><span class="sep" aria-hidden="true"> / </span
+                    ><span class="a" lang="ar" dir="rtl"
+                      >من غير المهارة</span
+                    ></span
+                  ></button
+                ><button type="button" data-role="b" aria-pressed="false">
+                  <strong
+                    ><span class="e" lang="en" dir="ltr">Student B</span
+                    ><span class="sep" aria-hidden="true"> / </span
+                    ><span class="a" lang="ar" dir="rtl">الطالب ب</span></strong
+                  ><span
+                    ><span class="e" lang="en" dir="ltr">With the skill</span
+                    ><span class="sep" aria-hidden="true"> / </span
+                    ><span class="a" lang="ar" dir="rtl">بالمهارة</span></span
+                  >
+                </button>
+              </div>
+              <label class="done"
+                ><input type="checkbox" data-save="step-3" /><span
+                  ><span class="e" lang="en" dir="ltr"
+                    >I finished this step</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >خلصت الخطوة دي</span
+                  ></span
+                ></label
+              >
+            </div>
+          </li>
+          <li class="step" id="step-4">
+            <div class="num" aria-hidden="true">4</div>
+            <div class="body">
+              <h3 class="bi">
+                <span class="e" lang="en" dir="ltr"
+                  >Student B: add the skill</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >الطالب ب: ضيف المهارة</span
+                >
+              </h3>
+              <div class="only-a note">
+                <div class="bi">
+                  <p class="e" lang="en" dir="ltr">
+                    You are Student A, so skip this for now. Lovable can use a
+                    skill by itself, and that would spoil the comparison. You
+                    will add it in step 6.
+                  </p>
+                  <p class="a" lang="ar" dir="rtl">
+                    إنت الطالب أ، فسيب الخطوة دي دلوقتي. Lovable ممكن يستخدم
+                    المهارة لوحده، وكده المقارنة هتبوظ. هتضيفها في خطوة 6.
+                  </p>
+                </div>
+              </div>
+              <div class="not-a">
+                <div class="bi">
+                  <p class="e" lang="en" dir="ltr">
+                    A skill is a set of saved instructions that AI follows, like
+                    a chef’s recipe card. This one is about design and is made
+                    by Anthropic.
+                  </p>
+                  <p class="a" lang="ar" dir="rtl">
+                    المهارة تعليمات محفوظة الذكاء الاصطناعي بيمشي عليها، زي ورقة
+                    الوصفة عند الشيف. المهارة دي خاصة بالتصميم ومن شركة
+                    Anthropic.
+                  </p>
+                </div>
+                <div class="bi">
+                  <ol class="e" lang="en" dir="ltr">
+                    <li>Copy the skill link below.</li>
+                    <li>
+                      In Lovable, open <b>Workspace settings</b>, then
+                      <b>Skills</b>.
+                    </li>
+                    <li>Choose <b>Add</b>, then <b>Import from GitHub</b>.</li>
+                    <li>Paste the link and import it.</li>
+                  </ol>
+                  <ol class="a" lang="ar" dir="rtl">
+                    <li>انسخ رابط المهارة من تحت.</li>
+                    <li>
+                      في Lovable افتح
+                      <bdi><b>Workspace settings</b></bdi> وبعدين
+                      <bdi><b>Skills</b></bdi
+                      >.
+                    </li>
+                    <li>
+                      اختار <bdi><b>Add</b></bdi> وبعدين
+                      <bdi><b>Import from GitHub</b></bdi
+                      >.
+                    </li>
+                    <li>الصق الرابط واعمل استيراد.</li>
+                  </ol>
+                </div>
+                <div class="url">
+                  <code dir="ltr"
+                    >https://github.com/anthropics/skills/tree/main/skills/frontend-design</code
+                  ><button
+                    class="btn copyurl"
+                    type="button"
+                    data-copy="https://github.com/anthropics/skills/tree/main/skills/frontend-design"
+                  >
+                    <span class="e" lang="en" dir="ltr">Copy skill link</span
+                    ><span class="sep" aria-hidden="true"> / </span
+                    ><span class="a" lang="ar" dir="rtl"
+                      >انسخ رابط المهارة</span
+                    >
+                  </button>
+                </div>
+              </div>
+              <details>
+                <summary>
+                  <span class="e" lang="en" dir="ltr"
+                    >Can’t find Skills, or the import failed?</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >مش لاقي Skills أو الاستيراد ما نفعش؟</span
+                  >
+                </summary>
+                <div class="bi">
+                  <p class="e" lang="en" dir="ltr">
+                    No problem. In step 5, use this button instead. It copies
+                    the skill text and the prompt together, so you paste them as
+                    one message.
+                  </p>
+                  <p class="a" lang="ar" dir="rtl">
+                    مفيش مشكلة. في خطوة 5 استخدم الزرار ده بدل النسخ العادي.
+                    هينسخ نص المهارة والطلب مع بعض، وتلصقهم في رسالة واحدة.
+                  </p>
+                </div>
+                <div class="row">
+                  <button
+                    class="btn combo e"
+                    type="button"
+                    data-l="en"
+                    lang="en"
+                    dir="ltr"
+                  >
+                    Copy skill and prompt together</button
+                  ><button
+                    class="btn combo a"
+                    type="button"
+                    data-l="ar"
+                    lang="ar"
+                    dir="rtl"
+                  >
+                    انسخ المهارة والطلب مع بعض
+                  </button>
+                </div>
+              </details>
+              <label class="done"
+                ><input type="checkbox" data-save="step-4" /><span
+                  ><span class="e" lang="en" dir="ltr"
+                    >I finished this step</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >خلصت الخطوة دي</span
+                  ></span
+                ></label
+              >
+            </div>
+          </li>
+          <li class="step" id="step-5">
+            <div class="num" aria-hidden="true">5</div>
+            <div class="body">
+              <h3 class="bi">
+                <span class="e" lang="en" dir="ltr">Send the prompt</span
+                ><span class="a" lang="ar" dir="rtl">ابعت الطلب</span>
+              </h3>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">
+                  Copy it, paste it in Lovable and send it. Use the same
+                  language as your partner.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  انسخه والصقه في Lovable وابعته. استخدم نفس اللغة اللي زميلك
+                  استخدمها.
+                </p>
+              </div>
+              <div class="only-b note">
+                <div class="bi">
+                  <p class="e" lang="en" dir="ltr">
+                    Student B: your prompt starts with /frontend-design so
+                    Lovable uses the skill.
+                  </p>
+                  <p class="a" lang="ar" dir="rtl">
+                    الطالب ب: طلبك بيبدأ بـ <bdi>/frontend-design</bdi> عشان
+                    Lovable يستخدم المهارة.
+                  </p>
+                </div>
+              </div>
+              <div id="cafe">
+                <div class="bi prompts">
+                  <div class="e bubble" lang="en" dir="ltr">
+                    <p class="txt">
+                      <bdi class="cmd role-b-only">/frontend-design</bdi> Build
+                      a one-page website for a café in Cairo called
+                      &quot;Bon&quot;. Arabic, right to left. Include a menu
+                      with 6 items and prices in EGP, opening hours, location
+                      and a WhatsApp button. It must work well on phones.
+                    </p>
+                    <button class="btn copy" type="button">Copy prompt</button>
+                  </div>
+                  <div class="a bubble" lang="ar" dir="rtl">
+                    <p class="txt">
+                      <bdi class="cmd role-b-only">/frontend-design</bdi> اعمل
+                      موقع من صفحة واحدة لكافيه في القاهرة اسمه &quot;بُن&quot;.
+                      بالعربي ومن اليمين للشمال. حط فيه منيو فيها 6 أصناف بأسعار
+                      بالجنيه المصري، ومواعيد العمل، والعنوان، وزرار واتساب.
+                      لازم يشتغل كويس على الموبايل.
+                    </p>
+                    <button class="btn copy" type="button">انسخ الطلب</button>
+                  </div>
+                </div>
+              </div>
+              <label class="done"
+                ><input type="checkbox" data-save="step-5" /><span
+                  ><span class="e" lang="en" dir="ltr"
+                    >I finished this step</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >خلصت الخطوة دي</span
+                  ></span
+                ></label
+              >
+            </div>
+          </li>
+          <li class="step" id="step-6">
+            <div class="num" aria-hidden="true">6</div>
+            <div class="body">
+              <h3 class="bi">
+                <span class="e" lang="en" dir="ltr">Compare, then redesign</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >قارنوا وبعدين عدّلوا التصميم</span
+                >
+              </h3>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">
+                  Put the two websites next to each other and ask:
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  حطوا الموقعين جنب بعض واسألوا:
+                </p>
+              </div>
+              <div class="bi">
+                <ul class="e" lang="en" dir="ltr">
+                  <li>Do the colors fit a café?</li>
+                  <li>Is the text easy to read?</li>
+                  <li>Is the layout clear?</li>
+                  <li>Does it look good on a phone?</li>
+                </ul>
+                <ul class="a" lang="ar" dir="rtl">
+                  <li>الألوان لايقة على كافيه؟</li>
+                  <li>الكلام سهل في القراية؟</li>
+                  <li>ترتيب الصفحة واضح؟</li>
+                  <li>شكله حلو على الموبايل؟</li>
+                </ul>
+              </div>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">
+                  Results change every time, so the skill doesn’t always win.
+                  Then Student A adds the skill (step 4) and sends this:
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  النتيجة بتختلف كل مرة، فمش شرط المهارة تكسب. بعد كده الطالب أ
+                  يضيف المهارة (خطوة 4) ويبعت ده:
+                </p>
+              </div>
+              <div class="bi prompts">
+                <div class="e bubble" lang="en" dir="ltr">
+                  <p class="txt">
+                    <bdi class="cmd">/frontend-design</bdi> Redesign this
+                    website. Keep all the text, prices and buttons the same.
+                  </p>
+                  <button class="btn copy" type="button">Copy prompt</button>
+                </div>
+                <div class="a bubble" lang="ar" dir="rtl">
+                  <p class="txt">
+                    <bdi class="cmd">/frontend-design</bdi> أعد تصميم الموقع ده.
+                    سيب كل الكلام والأسعار والأزرار زي ما هي.
+                  </p>
+                  <button class="btn copy" type="button">انسخ الطلب</button>
+                </div>
+              </div>
+              <label class="done"
+                ><input type="checkbox" data-save="step-6" /><span
+                  ><span class="e" lang="en" dir="ltr"
+                    >I finished this step</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >خلصت الخطوة دي</span
+                  ></span
+                ></label
+              >
+            </div>
+          </li>
+          <li class="step" id="step-7">
+            <div class="num" aria-hidden="true">7</div>
+            <div class="body">
+              <h3 class="bi">
+                <span class="e" lang="en" dir="ltr">Write your own skill</span
+                ><span class="a" lang="ar" dir="rtl">اكتب مهارتك إنت</span>
+              </h3>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">
+                  Change at least one rule to make it yours. In Lovable, open
+                  Workspace settings, Skills, Add, then <b>Write manually</b>,
+                  and copy each part into its box.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  غيّر قاعدة واحدة على الأقل عشان تبقى بتاعتك. في Lovable افتح
+                  <bdi>Workspace settings</bdi> ثم <bdi>Skills</bdi> ثم
+                  <bdi>Add</bdi> ثم <bdi><b>Write manually</b></bdi
+                  >، وانسخ كل جزء في مكانه.
+                </p>
+              </div>
+              <div class="skillform">
+                <div class="fld">
+                  <span
+                    ><span class="e" lang="en" dir="ltr">Name</span
+                    ><span class="sep" aria-hidden="true"> / </span
+                    ><span class="a" lang="ar" dir="rtl">الاسم</span></span
+                  ><code dir="ltr">cafe-style</code
+                  ><button
+                    class="btn line copyurl"
+                    type="button"
+                    data-copy="cafe-style"
+                  >
+                    <span class="e" lang="en" dir="ltr">Copy</span
+                    ><span class="sep" aria-hidden="true"> / </span
+                    ><span class="a" lang="ar" dir="rtl">انسخ</span>
+                  </button>
+                </div>
+                <div class="fld">
+                  <span
+                    ><span class="e" lang="en" dir="ltr">Description</span
+                    ><span class="sep" aria-hidden="true"> / </span
+                    ><span class="a" lang="ar" dir="rtl">الوصف</span></span
+                  ><code dir="ltr"
+                    >Style rules for cafe and small shop websites. Use when
+                    building or changing a website for a cafe, restaurant or
+                    shop.</code
+                  ><button
+                    class="btn line copyurl"
+                    type="button"
+                    data-copy="Style rules for cafe and small shop websites. Use when building or changing a website for a cafe, restaurant or shop."
+                  >
+                    <span class="e" lang="en" dir="ltr">Copy</span
+                    ><span class="sep" aria-hidden="true"> / </span
+                    ><span class="a" lang="ar" dir="rtl">انسخ</span>
+                  </button>
+                </div>
+                <div class="bi rules">
+                  <div class="e" lang="en" dir="ltr">
+                    <label for="re">Rules (you can edit them)</label
+                    ><textarea id="re" rows="8" spellcheck="false">
+- Write all text in Arabic, right to left.
+- Use brown and cream colors.
+- Make buttons large and easy to tap on a phone.
+- Always add a WhatsApp button that stays easy to reach.
+- Show prices in EGP next to every item.
+- Never put passwords or keys in the code.</textarea
+                    ><button class="btn copyrules" type="button" data-for="re">
+                      Copy rules
+                    </button>
+                  </div>
+                  <div class="a" lang="ar" dir="rtl">
+                    <label for="ra">القواعد (تقدر تعدّلها)</label
+                    ><textarea id="ra" rows="8" spellcheck="false">
+- اكتب كل الكلام بالعربي ومن اليمين للشمال.
+- استخدم ألوان بني وكريمي.
+- خلي الأزرار كبيرة وسهلة على الموبايل.
+- حط دايمًا زرار واتساب سهل الوصول ليه.
+- اكتب السعر بالجنيه المصري جنب كل صنف.
+- ما تحطش كلمات سر أو مفاتيح في الكود أبدًا.</textarea
+                    ><button class="btn copyrules" type="button" data-for="ra">
+                      انسخ القواعد
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">Try it with a small change:</p>
+                <p class="a" lang="ar" dir="rtl">جرّبها في تعديل صغير:</p>
+              </div>
+              <div class="bi prompts">
+                <div class="e bubble" lang="en" dir="ltr">
+                  <p class="txt">
+                    <bdi class="cmd">/cafe-style</bdi> Add a section with one
+                    special offer for this week.
+                  </p>
+                  <button class="btn copy" type="button">Copy prompt</button>
+                </div>
+                <div class="a bubble" lang="ar" dir="rtl">
+                  <p class="txt">
+                    <bdi class="cmd">/cafe-style</bdi> ضيف جزء فيه عرض واحد خاص
+                    بالأسبوع ده.
+                  </p>
+                  <button class="btn copy" type="button">انسخ الطلب</button>
+                </div>
+              </div>
+              <label class="done"
+                ><input type="checkbox" data-save="step-7" /><span
+                  ><span class="e" lang="en" dir="ltr"
+                    >I finished this step</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >خلصت الخطوة دي</span
+                  ></span
+                ></label
+              >
+            </div>
+          </li>
+          <li class="step" id="step-8">
+            <div class="num" aria-hidden="true">8</div>
+            <div class="body">
+              <h3 class="bi">
+                <span class="e" lang="en" dir="ltr"
+                  >Break your neighbor’s website</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >حاول تعطّل موقع زميلك</span
+                >
+              </h3>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">
+                  Swap seats with another pair and look for one bug:
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  بدّلوا الأماكن مع اتنين تانيين ودوّروا على غلطة واحدة:
+                </p>
+              </div>
+              <div class="bi">
+                <ul class="e" lang="en" dir="ltr">
+                  <li>Make the window small, like a phone.</li>
+                  <li>Press every button and link.</li>
+                  <li>Look for wrong prices or missing text.</li>
+                </ul>
+                <ul class="a" lang="ar" dir="rtl">
+                  <li>صغّر الشاشة زي الموبايل.</li>
+                  <li>دوس على كل زرار ورابط.</li>
+                  <li>دوّر على سعر غلط أو كلام ناقص.</li>
+                </ul>
+              </div>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">
+                  Go back to your own site and send this. Replace the parts in
+                  brackets.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  ارجع لموقعك وابعت ده. غيّر الكلام اللي بين الأقواس.
+                </p>
+              </div>
+              <div class="bi prompts">
+                <div class="e bubble" lang="en" dir="ltr">
+                  <p class="txt">
+                    When I [what I did], I expected [what should happen], but
+                    [what happened]. Fix only this and don’t change anything
+                    else.
+                  </p>
+                  <button class="btn copy" type="button">Copy prompt</button>
+                </div>
+                <div class="a bubble" lang="ar" dir="rtl">
+                  <p class="txt">
+                    لما [عملت إيه]، كنت متوقع [اللي المفروض يحصل]، بس [اللي
+                    حصل]. صلّح ده بس وما تغيّرش أي حاجة تانية.
+                  </p>
+                  <button class="btn copy" type="button">انسخ الطلب</button>
+                </div>
+              </div>
+              <label class="done"
+                ><input type="checkbox" data-save="step-8" /><span
+                  ><span class="e" lang="en" dir="ltr"
+                    >I finished this step</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >خلصت الخطوة دي</span
+                  ></span
+                ></label
+              >
+            </div>
+          </li>
+          <li class="step" id="step-9">
+            <div class="num" aria-hidden="true">9</div>
+            <div class="body">
+              <h3 class="bi">
+                <span class="e" lang="en" dir="ltr">Build a quiz in Replit</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >اعمل اختبار في Replit</span
+                >
+              </h3>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">
+                  Same way of thinking, different tool. Open Replit, paste this
+                  and send it. When it works, change the questions to a topic
+                  you like.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  نفس طريقة التفكير بس بأداة تانية. افتح Replit والصق ده وابعته.
+                  لما يشتغل، غيّر الأسئلة لموضوع بتحبه.
+                </p>
+              </div>
+              <div class="bi prompts">
+                <div class="e bubble" lang="en" dir="ltr">
+                  <p class="txt">
+                    Build a 5-question quiz about Egypt. Show one question at a
+                    time, then the final score. Use big buttons and make it work
+                    on phones.
+                  </p>
+                  <button class="btn copy" type="button">Copy prompt</button>
+                </div>
+                <div class="a bubble" lang="ar" dir="rtl">
+                  <p class="txt">
+                    اعمل اختبار من 5 أسئلة عن مصر. اعرض سؤال واحد كل مرة، وفي
+                    الآخر النتيجة. استخدم أزرار كبيرة وخليه يشتغل على الموبايل.
+                  </p>
+                  <button class="btn copy" type="button">انسخ الطلب</button>
+                </div>
+              </div>
+              <div class="row">
+                <a
+                  class="btn line"
+                  href="https://replit.com"
+                  target="_blank"
+                  rel="noopener"
+                  ><span class="e" lang="en" dir="ltr">Open Replit</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl">افتح Replit</span></a
+                >
+              </div>
+              <div class="bi small">
+                <p class="e" lang="en" dir="ltr">
+                  On the free plan, a published Replit app goes offline after 30
+                  days.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  في الخطة المجانية، التطبيق المنشور على Replit بيقف بعد 30 يوم.
+                </p>
+              </div>
+              <label class="done"
+                ><input type="checkbox" data-save="step-9" /><span
+                  ><span class="e" lang="en" dir="ltr"
+                    >I finished this step</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >خلصت الخطوة دي</span
+                  ></span
+                ></label
+              >
+            </div>
+          </li>
+          <li class="step" id="step-10">
+            <div class="num" aria-hidden="true">10</div>
+            <div class="body">
+              <h3 class="bi">
+                <span class="e" lang="en" dir="ltr"
+                  >Check it before you share it</span
+                ><span class="a" lang="ar" dir="rtl">راجعه قبل ما تشاركه</span>
+              </h3>
+              <ul class="check">
+                <li>
+                  <label
+                    ><input type="checkbox" data-save="c0" />
+                    <div class="bi">
+                      <span class="e" lang="en" dir="ltr"
+                        >I know who can see it.</span
+                      ><span class="a" lang="ar" dir="rtl"
+                        >عارف مين يقدر يشوفه.</span
+                      >
+                    </div></label
+                  >
+                </li>
+                <li>
+                  <label
+                    ><input type="checkbox" data-save="c1" />
+                    <div class="bi">
+                      <span class="e" lang="en" dir="ltr"
+                        >There are no passwords or keys in it.</span
+                      ><span class="a" lang="ar" dir="rtl"
+                        >مفيش فيه كلمات سر أو مفاتيح.</span
+                      >
+                    </div></label
+                  >
+                </li>
+                <li>
+                  <label
+                    ><input type="checkbox" data-save="c2" />
+                    <div class="bi">
+                      <span class="e" lang="en" dir="ltr"
+                        >I have a backup in another place.</span
+                      ><span class="a" lang="ar" dir="rtl"
+                        >عندي نسخة احتياطية في مكان تاني.</span
+                      >
+                    </div></label
+                  >
+                </li>
+                <li>
+                  <label
+                    ><input type="checkbox" data-save="c3" />
+                    <div class="bi">
+                      <span class="e" lang="en" dir="ltr"
+                        >I tested it without logging in.</span
+                      ><span class="a" lang="ar" dir="rtl"
+                        >جرّبته من غير تسجيل دخول.</span
+                      >
+                    </div></label
+                  >
+                </li>
+                <li>
+                  <label
+                    ><input type="checkbox" data-save="c4" />
+                    <div class="bi">
+                      <span class="e" lang="en" dir="ltr"
+                        >It has no payments or private data, or a developer
+                        checked it.</span
+                      ><span class="a" lang="ar" dir="rtl"
+                        >مفيش فيه دفع أو بيانات خاصة، أو مبرمج راجعه.</span
+                      >
+                    </div></label
+                  >
+                </li>
+              </ul>
+              <label class="done"
+                ><input type="checkbox" data-save="step-10" /><span
+                  ><span class="e" lang="en" dir="ltr"
+                    >I finished this step</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >خلصت الخطوة دي</span
+                  ></span
+                ></label
+              >
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section id="prompts">
+        <h2 class="bi">
+          <span class="e" lang="en" dir="ltr"
+            >Prompts for when you’re stuck</span
+          ><span class="a" lang="ar" dir="rtl">طلبات تنفعك لو وقفت</span>
+        </h2>
+        <div class="bi lead">
+          <p class="e" lang="en" dir="ltr">
+            Open one, copy it and change it to fit your project.
+          </p>
+          <p class="a" lang="ar" dir="rtl">
+            افتح واحد وانسخه وعدّله على مشروعك.
+          </p>
+        </div>
+        <details class="mp">
+          <summary>
+            <span class="e" lang="en" dir="ltr">Change one thing</span
+            ><span class="sep" aria-hidden="true"> / </span
+            ><span class="a" lang="ar" dir="rtl">غيّر حاجة واحدة</span>
+          </summary>
+          <div class="bi prompts">
+            <div class="e bubble" lang="en" dir="ltr">
+              <p class="txt">
+                Change only the main button color to dark green. Don’t change
+                anything else.
+              </p>
+              <button class="btn copy" type="button">Copy prompt</button>
+            </div>
+            <div class="a bubble" lang="ar" dir="rtl">
+              <p class="txt">
+                غيّر لون الزرار الرئيسي بس لأخضر غامق. ما تغيّرش أي حاجة تانية.
+              </p>
+              <button class="btn copy" type="button">انسخ الطلب</button>
+            </div>
+          </div>
+        </details>
+        <details class="mp">
+          <summary>
+            <span class="e" lang="en" dir="ltr">Fix the phone view</span
+            ><span class="sep" aria-hidden="true"> / </span
+            ><span class="a" lang="ar" dir="rtl">ظبّط شكل الموبايل</span>
+          </summary>
+          <div class="bi prompts">
+            <div class="e bubble" lang="en" dir="ltr">
+              <p class="txt">
+                On a small phone screen, some text is cut off. Fix the layout
+                for phones only and keep the desktop version the same.
+              </p>
+              <button class="btn copy" type="button">Copy prompt</button>
+            </div>
+            <div class="a bubble" lang="ar" dir="rtl">
+              <p class="txt">
+                على شاشة الموبايل الصغيرة فيه كلام مقطوع. ظبّط الشكل للموبايل بس
+                وسيب نسخة الكمبيوتر زي ما هي.
+              </p>
+              <button class="btn copy" type="button">انسخ الطلب</button>
+            </div>
+          </div>
+        </details>
+        <details class="mp">
+          <summary>
+            <span class="e" lang="en" dir="ltr">Understand what AI did</span
+            ><span class="sep" aria-hidden="true"> / </span
+            ><span class="a" lang="ar" dir="rtl"
+              >افهم الذكاء الاصطناعي عمل إيه</span
+            >
+          </summary>
+          <div class="bi prompts">
+            <div class="e bubble" lang="en" dir="ltr">
+              <p class="txt">
+                Explain what you changed in simple words, as if I have never
+                written code.
+              </p>
+              <button class="btn copy" type="button">Copy prompt</button>
+            </div>
+            <div class="a bubble" lang="ar" dir="rtl">
+              <p class="txt">
+                اشرحلي غيّرت إيه بكلام بسيط، كأني عمري ما كتبت كود.
+              </p>
+              <button class="btn copy" type="button">انسخ الطلب</button>
+            </div>
+          </div>
+        </details>
+        <details class="mp">
+          <summary>
+            <span class="e" lang="en" dir="ltr">Get out of a fix loop</span
+            ><span class="sep" aria-hidden="true"> / </span
+            ><span class="a" lang="ar" dir="rtl">اخرج من دوامة التصليح</span>
+          </summary>
+          <div class="bi prompts">
+            <div class="e bubble" lang="en" dir="ltr">
+              <p class="txt">
+                Stop. Don’t change anything yet. Tell me the most likely cause
+                of this problem and the smallest fix.
+              </p>
+              <button class="btn copy" type="button">Copy prompt</button>
+            </div>
+            <div class="a bubble" lang="ar" dir="rtl">
+              <p class="txt">
+                وقّف. ما تغيّرش أي حاجة دلوقتي. قوللي السبب الأقرب للمشكلة دي
+                وأصغر تعديل يحلها.
+              </p>
+              <button class="btn copy" type="button">انسخ الطلب</button>
+            </div>
+          </div>
+        </details>
+        <details class="mp">
+          <summary>
+            <span class="e" lang="en" dir="ltr">Look for security problems</span
+            ><span class="sep" aria-hidden="true"> / </span
+            ><span class="a" lang="ar" dir="rtl">دوّر على مشاكل الأمان</span>
+          </summary>
+          <div class="bi prompts">
+            <div class="e bubble" lang="en" dir="ltr">
+              <p class="txt">
+                Check this app for security problems: passwords or keys in the
+                code, pages anyone can open, and data strangers can read. List
+                what you find before you change anything.
+              </p>
+              <button class="btn copy" type="button">Copy prompt</button>
+            </div>
+            <div class="a bubble" lang="ar" dir="rtl">
+              <p class="txt">
+                راجع أمان التطبيق ده: كلمات سر أو مفاتيح في الكود، صفحات أي حد
+                يقدر يفتحها، وبيانات الغريب يقدر يقراها. اكتبلي اللي لقيته قبل
+                ما تغيّر أي حاجة.
+              </p>
+              <button class="btn copy" type="button">انسخ الطلب</button>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section id="skills">
+        <h2 class="bi">
+          <span class="e" lang="en" dir="ltr">Skill files</span
+          ><span class="a" lang="ar" dir="rtl">ملفات المهارات</span>
+        </h2>
+        <div class="bi lead">
+          <p class="e" lang="en" dir="ltr">
+            A skill makes results more consistent. It doesn’t guarantee that the
+            code is safe or correct.
+          </p>
+          <p class="a" lang="ar" dir="rtl">
+            المهارة بتخلي النتيجة ثابتة أكتر، بس مش ضمان إن الكود آمن أو صح.
+          </p>
+        </div>
+        <ul class="sk">
+          <li>
+            <div>
+              <h3 dir="ltr">frontend-design</h3>
+              <p class="by">Anthropic</p>
+            </div>
+            <div>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">
+                  Makes websites look less generic. Used in steps 4 and 6.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  بتخلي شكل المواقع مميز ومش مكرر. بنستخدمها في خطوة 4 و6.
+                </p>
+              </div>
+              <div class="row">
+                <button
+                  class="btn copyurl"
+                  type="button"
+                  data-copy="https://github.com/anthropics/skills/tree/main/skills/frontend-design"
+                >
+                  <span class="e" lang="en" dir="ltr">Copy link</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >انسخ الرابط</span
+                  ></button
+                ><a
+                  class="btn line"
+                  href="https://github.com/anthropics/skills/tree/main/skills/frontend-design"
+                  target="_blank"
+                  rel="noopener"
+                  ><span class="e" lang="en" dir="ltr">Open on GitHub</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >افتحها على GitHub</span
+                  ></a
+                >
+              </div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3 dir="ltr">web-design-guidelines</h3>
+              <p class="by">Vercel</p>
+            </div>
+            <div>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">
+                  Reviews a finished website for design and accessibility
+                  problems. Try it at home.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  بتراجع الموقع بعد ما يخلص وتطلع مشاكل التصميم وسهولة
+                  الاستخدام. جرّبها في البيت.
+                </p>
+              </div>
+              <div class="row">
+                <button
+                  class="btn copyurl"
+                  type="button"
+                  data-copy="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
+                >
+                  <span class="e" lang="en" dir="ltr">Copy link</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >انسخ الرابط</span
+                  ></button
+                ><a
+                  class="btn line"
+                  href="https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines"
+                  target="_blank"
+                  rel="noopener"
+                  ><span class="e" lang="en" dir="ltr">Open on GitHub</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl"
+                    >افتحها على GitHub</span
+                  ></a
+                >
+              </div>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3 dir="ltr">cafe-style</h3>
+              <p class="by">
+                <span class="e" lang="en" dir="ltr">This workshop</span
+                ><span class="sep" aria-hidden="true"> / </span
+                ><span class="a" lang="ar" dir="rtl">الورشة دي</span>
+              </p>
+            </div>
+            <div>
+              <div class="bi">
+                <p class="e" lang="en" dir="ltr">
+                  The example from step 7, as a ready file. In Lovable, choose
+                  Add, then Upload ZIP.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  المثال بتاع خطوة 7 في ملف جاهز. في Lovable اختار
+                  <bdi>Add</bdi> وبعدين <bdi>Upload ZIP</bdi>.
+                </p>
+              </div>
+              <div class="row">
+                <a class="btn" href="skills/cafe-style.zip" download
+                  ><span class="e" lang="en" dir="ltr">Download ZIP</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl">حمّل ملف ZIP</span></a
+                ><a class="btn line" href="skills/cafe-style/SKILL.md" download
+                  ><span class="e" lang="en" dir="ltr">Download SKILL.md</span
+                  ><span class="sep" aria-hidden="true"> / </span
+                  ><span class="a" lang="ar" dir="rtl">حمّل SKILL.md</span></a
+                >
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section id="tools">
+        <h2 class="bi">
+          <span class="e" lang="en" dir="ltr">Meet the gang</span
+          ><span class="a" lang="ar" dir="rtl">اتعرف على العصابة</span>
+        </h2>
+        <div class="bi lead">
+          <p class="e" lang="en" dir="ltr">
+            Nine AI tools that build software. Each robot opens its tool.
+          </p>
+          <p class="a" lang="ar" dir="rtl">
+            تسع أدوات ذكاء اصطناعي بتبني برامج. كل روبوت بيفتح الأداة بتاعته.
+          </p>
+        </div>
+        <img
+          class="gang"
+          src="assets/gang.webp"
+          width="1600"
+          height="900"
+          alt="Nine robots, one for each AI coding tool, standing together in a studio"
+          loading="lazy"
+        />
+        <h3 class="bi">
+          <span class="e" lang="en" dir="ltr"
+            >Start here: they work in the browser</span
+          ><span class="a" lang="ar" dir="rtl"
+            >ابدأ من هنا: بتشتغل من المتصفح</span
+          >
+        </h3>
+        <ul class="tools">
+          <li>
+            <a href="https://lovable.dev" target="_blank" rel="noopener"
+              ><img
+                src="assets/lovable.webp"
+                width="88"
+                height="88"
+                alt=""
+                loading="lazy"
+              /><strong dir="ltr">Lovable</strong>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr">Full web apps, no code</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >تطبيقات ويب كاملة من غير كود</span
+                >
+              </div></a
+            >
+          </li>
+          <li>
+            <a href="https://replit.com" target="_blank" rel="noopener"
+              ><img
+                src="assets/replit.webp"
+                width="88"
+                height="88"
+                alt=""
+                loading="lazy"
+              /><strong dir="ltr">Replit</strong>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr"
+                  >Build and host in one place</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >بناء واستضافة في مكان واحد</span
+                >
+              </div></a
+            >
+          </li>
+          <li>
+            <a href="https://bolt.new" target="_blank" rel="noopener"
+              ><img
+                src="assets/bolt.webp"
+                width="88"
+                height="88"
+                alt=""
+                loading="lazy"
+              /><strong dir="ltr">Bolt</strong>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr">Fast prototypes</span
+                ><span class="a" lang="ar" dir="rtl">نماذج أولية سريعة</span>
+              </div></a
+            >
+          </li>
+          <li>
+            <a href="https://v0.app" target="_blank" rel="noopener"
+              ><img
+                src="assets/v0.webp"
+                width="88"
+                height="88"
+                alt=""
+                loading="lazy"
+              /><strong dir="ltr">v0</strong>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr"
+                  >Clean screens and pages</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >شاشات وصفحات شكلها مرتب</span
+                >
+              </div></a
+            >
+          </li>
+        </ul>
+        <h3 class="bi">
+          <span class="e" lang="en" dir="ltr">For developers</span
+          ><span class="a" lang="ar" dir="rtl">للمبرمجين</span>
+        </h3>
+        <ul class="tools">
+          <li>
+            <a href="https://cursor.com" target="_blank" rel="noopener"
+              ><img
+                src="assets/cursor.webp"
+                width="88"
+                height="88"
+                alt=""
+                loading="lazy"
+              /><strong dir="ltr">Cursor</strong>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr"
+                  >Code editor with AI inside</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >محرر أكواد جواه ذكاء اصطناعي</span
+                >
+              </div></a
+            >
+          </li>
+          <li>
+            <a href="https://antigravity.google" target="_blank" rel="noopener"
+              ><img
+                src="assets/antigravity.webp"
+                width="88"
+                height="88"
+                alt=""
+                loading="lazy"
+              /><strong dir="ltr">Antigravity</strong>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr"
+                  >Google: runs several agents</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >من Google: بيشغّل كذا وكيل</span
+                >
+              </div></a
+            >
+          </li>
+          <li>
+            <a
+              href="https://claude.com/product/claude-code"
+              target="_blank"
+              rel="noopener"
+              ><img
+                src="assets/claude.webp"
+                width="88"
+                height="88"
+                alt=""
+                loading="lazy"
+              /><strong dir="ltr">Claude Code</strong>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr"
+                  >Anthropic: works on a full project</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >من Anthropic: بيشتغل على مشروع كامل</span
+                >
+              </div></a
+            >
+          </li>
+          <li>
+            <a href="https://openai.com/codex/" target="_blank" rel="noopener"
+              ><img
+                src="assets/codex.webp"
+                width="88"
+                height="88"
+                alt=""
+                loading="lazy"
+              /><strong dir="ltr">Codex</strong>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr"
+                  >OpenAI: takes tasks you hand over</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >من OpenAI: بياخد المهام اللي تسلمهاله</span
+                >
+              </div></a
+            >
+          </li>
+          <li>
+            <a href="https://devin.ai" target="_blank" rel="noopener"
+              ><img
+                src="assets/devin.webp"
+                width="88"
+                height="88"
+                alt=""
+                loading="lazy"
+              /><strong dir="ltr">Devin</strong>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr"
+                  >Works on large projects</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >بيشتغل على المشاريع الكبيرة</span
+                >
+              </div></a
+            >
+          </li>
+        </ul>
+      </section>
+      <section id="restaurant">
+        <h2 class="bi">
+          <span class="e" lang="en" dir="ltr"
+            >An app works like a restaurant</span
+          ><span class="a" lang="ar" dir="rtl">التطبيق شغال زي المطعم</span>
+        </h2>
+        <div class="bi lead">
+          <p class="e" lang="en" dir="ltr">
+            You are the owner who describes the dish. AI is the chef: very fast,
+            but sometimes wrong.
+          </p>
+          <p class="a" lang="ar" dir="rtl">
+            إنت صاحب المطعم اللي بيوصف الطبق. والذكاء الاصطناعي هو الشيف: سريع
+            جدًا بس ساعات بيغلط.
+          </p>
+        </div>
+        <dl class="rest">
+          <div>
+            <dt>
+              <div class="bi">
+                <span class="e" lang="en" dir="ltr">Dining room</span
+                ><span class="a" lang="ar" dir="rtl">الصالة</span>
+              </div>
+            </dt>
+            <dd>
+              <strong dir="ltr">Frontend</strong>
+              <div class="bi">
+                <span class="e" lang="en" dir="ltr">What you see and touch</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >اللي بتشوفه وتدوس عليه</span
+                >
+              </div>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <div class="bi">
+                <span class="e" lang="en" dir="ltr">Waiter</span
+                ><span class="a" lang="ar" dir="rtl">الجرسون</span>
+              </div>
+            </dt>
+            <dd>
+              <strong dir="ltr">API</strong>
+              <div class="bi">
+                <span class="e" lang="en" dir="ltr"
+                  >Carries orders back and forth</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >بينقل الطلبات رايح جاي</span
+                >
+              </div>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <div class="bi">
+                <span class="e" lang="en" dir="ltr">Kitchen</span
+                ><span class="a" lang="ar" dir="rtl">المطبخ</span>
+              </div>
+            </dt>
+            <dd>
+              <strong dir="ltr">Backend</strong>
+              <div class="bi">
+                <span class="e" lang="en" dir="ltr">Does the work</span
+                ><span class="a" lang="ar" dir="rtl">بينفّذ الشغل</span>
+              </div>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <div class="bi">
+                <span class="e" lang="en" dir="ltr">Storage room</span
+                ><span class="a" lang="ar" dir="rtl">المخزن</span>
+              </div>
+            </dt>
+            <dd>
+              <strong dir="ltr">Database</strong>
+              <div class="bi">
+                <span class="e" lang="en" dir="ltr">Keeps everything</span
+                ><span class="a" lang="ar" dir="rtl">بيحفظ كل حاجة</span>
+              </div>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <div class="bi">
+                <span class="e" lang="en" dir="ltr">Staff-only door</span
+                ><span class="a" lang="ar" dir="rtl">باب الموظفين</span>
+              </div>
+            </dt>
+            <dd>
+              <strong dir="ltr">Security</strong>
+              <div class="bi">
+                <span class="e" lang="en" dir="ltr">Decides who can enter</span
+                ><span class="a" lang="ar" dir="rtl">بيحدد مين يدخل</span>
+              </div>
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section id="limits">
+        <h2 class="bi">
+          <span class="e" lang="en" dir="ltr">What can go wrong</span
+          ><span class="a" lang="ar" dir="rtl">إيه اللي ممكن يغلط</span>
+        </h2>
+        <div class="bi lead">
+          <p class="e" lang="en" dir="ltr">
+            Build personal pages, quizzes and first versions yourself. Call a
+            developer for payments, logins, private data or a business that
+            depends on it.
+          </p>
+          <p class="a" lang="ar" dir="rtl">
+            الصفحات الشخصية والاختبارات والنسخ الأولى اعملها بنفسك. وكلّم مبرمج
+            لو فيه دفع أو تسجيل دخول أو بيانات خاصة أو شغل معتمد عليه.
+          </p>
+        </div>
+        <dl class="lim">
+          <div>
+            <dt>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr">Weak security</span
+                ><span class="a" lang="ar" dir="rtl">أمان ضعيف</span>
+              </div>
+            </dt>
+            <dd>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr"
+                  >It works, but strangers can get in.</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >شغال، بس الغريب يقدر يدخل.</span
+                >
+              </div>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr">Hidden mistakes</span
+                ><span class="a" lang="ar" dir="rtl">غلطات مستخبية</span>
+              </div>
+            </dt>
+            <dd>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr"
+                  >It looks right, but it’s wrong.</span
+                ><span class="a" lang="ar" dir="rtl">شكله صح وهو غلط.</span>
+              </div>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr">Short memory</span
+                ><span class="a" lang="ar" dir="rtl">ذاكرة قصيرة</span>
+              </div>
+            </dt>
+            <dd>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr"
+                  >It forgets your earlier rules.</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >بينسى القواعد اللي قلتها قبل كده.</span
+                >
+              </div>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr">The fix loop</span
+                ><span class="a" lang="ar" dir="rtl">دوامة التصليح</span>
+              </div>
+            </dt>
+            <dd>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr"
+                  >It fixes one thing and breaks another.</span
+                ><span class="a" lang="ar" dir="rtl"
+                  >يصلّح حاجة ويبوّظ حاجة.</span
+                >
+              </div>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr">Hard to maintain</span
+                ><span class="a" lang="ar" dir="rtl">صعب تطوّره</span>
+              </div>
+            </dt>
+            <dd>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr"
+                  >Nobody understands the code.</span
+                ><span class="a" lang="ar" dir="rtl">محدش فاهم الكود.</span>
+              </div>
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr">Running costs</span
+                ><span class="a" lang="ar" dir="rtl">تكلفة مستمرة</span>
+              </div>
+            </dt>
+            <dd>
+              <div class="bi stack">
+                <span class="e" lang="en" dir="ltr"
+                  >Credits run out quickly.</span
+                ><span class="a" lang="ar" dir="rtl">النقط بتخلص بسرعة.</span>
+              </div>
+            </dd>
+          </div>
+        </dl>
+        <h3 class="bi inch">
+          <span class="e" lang="en" dir="ltr">Three real incidents</span
+          ><span class="a" lang="ar" dir="rtl">تلات حوادث حقيقية</span>
+        </h3>
+        <article class="inc">
+          <h3 class="bi">
+            <span class="e" lang="en" dir="ltr">18,697 records exposed</span
+            ><span class="a" lang="ar" dir="rtl">تسريب 18,697 سجل</span>
+          </h3>
+          <div class="bi small">
+            <p class="e" lang="en" dir="ltr">February 2026</p>
+            <p class="a" lang="ar" dir="rtl">فبراير 2026</p>
+          </div>
+          <div class="wa">
+            <div>
+              <h4>
+                <span class="e" lang="en" dir="ltr">Why it happened</span
+                ><span class="sep" aria-hidden="true"> / </span
+                ><span class="a" lang="ar" dir="rtl">حصل ليه</span>
+              </h4>
+              <div class="bi stack">
+                <p class="e" lang="en" dir="ltr">
+                  The login check in an education app was backwards. Strangers
+                  got in and members were blocked.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  فحص الدخول في تطبيق تعليمي كان معكوس. الغريب بيدخل والمشترك
+                  ممنوع.
+                </p>
+              </div>
+            </div>
+            <div>
+              <h4>
+                <span class="e" lang="en" dir="ltr">How to avoid it</span
+                ><span class="sep" aria-hidden="true"> / </span
+                ><span class="a" lang="ar" dir="rtl">تتجنبه إزاي</span>
+              </h4>
+              <div class="bi stack">
+                <p class="e" lang="en" dir="ltr">
+                  Test your app without logging in, and ask a developer to check
+                  the security.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  جرّب تطبيقك من غير تسجيل دخول، وخلي مبرمج يراجع الأمان.
+                </p>
+              </div>
+            </div>
+          </div>
+          <a
+            class="btn line"
+            href="https://www.theregister.com/2026/02/27/lovable_app_vulnerabilities"
+            target="_blank"
+            rel="noopener"
+            ><span class="e" lang="en" dir="ltr">Read it on The Register</span
+            ><span class="sep" aria-hidden="true"> / </span
+            ><span class="a" lang="ar" dir="rtl"
+              >اقرا الخبر على The Register</span
+            ></a
+          >
+        </article>
+        <article class="inc">
+          <h3 class="bi">
+            <span class="e" lang="en" dir="ltr">Deleted in 9 seconds</span
+            ><span class="a" lang="ar" dir="rtl">اتمسحت في 9 ثواني</span>
+          </h3>
+          <div class="bi small">
+            <p class="e" lang="en" dir="ltr">April 2026</p>
+            <p class="a" lang="ar" dir="rtl">أبريل 2026</p>
+          </div>
+          <div class="wa">
+            <div>
+              <h4>
+                <span class="e" lang="en" dir="ltr">Why it happened</span
+                ><span class="sep" aria-hidden="true"> / </span
+                ><span class="a" lang="ar" dir="rtl">حصل ليه</span>
+              </h4>
+              <div class="bi stack">
+                <p class="e" lang="en" dir="ltr">
+                  An AI agent could reach a company’s live database and deleted
+                  it, with the backups stored beside it. The hosting company
+                  recovered the data later.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  وكيل ذكاء اصطناعي كان واصل لقاعدة البيانات الحقيقية بتاعة شركة
+                  ومسحها، ومعاها النسخ الاحتياطية اللي جنبها. شركة الاستضافة
+                  رجّعت البيانات بعدها.
+                </p>
+              </div>
+            </div>
+            <div>
+              <h4>
+                <span class="e" lang="en" dir="ltr">How to avoid it</span
+                ><span class="sep" aria-hidden="true"> / </span
+                ><span class="a" lang="ar" dir="rtl">تتجنبه إزاي</span>
+              </h4>
+              <div class="bi stack">
+                <p class="e" lang="en" dir="ltr">
+                  Keep AI away from live data, and save a backup in a separate
+                  place.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  ابعد الذكاء الاصطناعي عن البيانات الحقيقية، واحفظ نسخة
+                  احتياطية في مكان منفصل.
+                </p>
+              </div>
+            </div>
+          </div>
+          <a
+            class="btn line"
+            href="https://abc7news.com/post/rogue-ai-agent-san-francisco-based-cursor-goes-haywire-deletes-tech-companys-database/19007153/"
+            target="_blank"
+            rel="noopener"
+            ><span class="e" lang="en" dir="ltr">Read it on ABC7 News</span
+            ><span class="sep" aria-hidden="true"> / </span
+            ><span class="a" lang="ar" dir="rtl"
+              >اقرا الخبر على ABC7 News</span
+            ></a
+          >
+        </article>
+        <article class="inc">
+          <h3 class="bi">
+            <span class="e" lang="en" dir="ltr">5,000 leaking apps</span
+            ><span class="a" lang="ar" dir="rtl"
+              >5,000 تطبيق بيسرّب بيانات</span
+            >
+          </h3>
+          <div class="bi small">
+            <p class="e" lang="en" dir="ltr">May 2026</p>
+            <p class="a" lang="ar" dir="rtl">مايو 2026</p>
+          </div>
+          <div class="wa">
+            <div>
+              <h4>
+                <span class="e" lang="en" dir="ltr">Why it happened</span
+                ><span class="sep" aria-hidden="true"> / </span
+                ><span class="a" lang="ar" dir="rtl">حصل ليه</span>
+              </h4>
+              <div class="bi stack">
+                <p class="e" lang="en" dir="ltr">
+                  Some tools made apps public by default, and people didn’t
+                  check. About 5,000 held sensitive company data.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  بعض الأدوات كانت بتخلي التطبيق عام تلقائيًا والناس ما راجعتش.
+                  حوالي 5,000 منهم فيهم بيانات شركات حساسة.
+                </p>
+              </div>
+            </div>
+            <div>
+              <h4>
+                <span class="e" lang="en" dir="ltr">How to avoid it</span
+                ><span class="sep" aria-hidden="true"> / </span
+                ><span class="a" lang="ar" dir="rtl">تتجنبه إزاي</span>
+              </h4>
+              <div class="bi stack">
+                <p class="e" lang="en" dir="ltr">
+                  Check who can see it before you share, and never test with
+                  real private data.
+                </p>
+                <p class="a" lang="ar" dir="rtl">
+                  راجع مين يقدر يشوفه قبل ما تشاركه، وما تجرّبش ببيانات خاصة
+                  حقيقية.
+                </p>
+              </div>
+            </div>
+          </div>
+          <a
+            class="btn line"
+            href="https://www.axios.com/2026/05/07/loveable-replit-vibe-coding-privacy"
+            target="_blank"
+            rel="noopener"
+            ><span class="e" lang="en" dir="ltr">Read it on Axios</span
+            ><span class="sep" aria-hidden="true"> / </span
+            ><span class="a" lang="ar" dir="rtl">اقرا الخبر على Axios</span></a
+          >
+        </article>
+      </section>
+    </main>
+    <footer>
+      <p>
+        <span class="e" lang="en" dir="ltr">Workshop by</span>
+        <span class="a" lang="ar" dir="rtl">الورشة من تقديم</span>
+        <strong dir="ltr">Mohamed Hany Elshazly</strong>
+      </p>
+      <a
+        class="btn line"
+        href="https://www.linkedin.com/in/mohamedelshazly-dev"
+        target="_blank"
+        rel="noopener"
+        ><span class="e" lang="en" dir="ltr">Connect on LinkedIn</span
+        ><span class="sep" aria-hidden="true"> / </span
+        ><span class="a" lang="ar" dir="rtl">تواصل معايا على LinkedIn</span></a
+      >
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script>
+      (function () {
+        var d = document.documentElement,
+          $ = function (q) {
+            return [].slice.call(document.querySelectorAll(q));
+          };
+        var RAW =
+          "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md";
+        function get(k) {
+          try {
+            return localStorage.getItem("vc-" + k);
+          } catch (e) {
+            return null;
+          }
+        }
+        function set(k, v) {
+          try {
+            localStorage.setItem("vc-" + k, v);
+          } catch (e) {}
+        }
+        function say(e, a) {
+          var t = document.querySelector(".toast"),
+            l = d.dataset.lang;
+          t.textContent = l === "en" ? e : l === "ar" ? a : e + " / " + a;
+          t.classList.add("on");
+          clearTimeout(say.t);
+          say.t = setTimeout(function () {
+            t.classList.remove("on");
+          }, 2600);
+        }
+        function copy(t, e, a) {
+          function ok() {
+            say(e || "Copied", a || "اتنسخ");
+          }
+          function old() {
+            var x = document.createElement("textarea");
+            x.value = t;
+            x.style.cssText = "position:fixed;top:0;opacity:0";
+            document.body.appendChild(x);
+            x.select();
+            var r = false;
+            try {
+              r = document.execCommand("copy");
+            } catch (_) {}
+            x.remove();
+            r
+              ? ok()
+              : say(
+                  "Copy didn’t work. Select the text and copy it.",
+                  "النسخ ما نفعش. حدد النص وانسخه.",
+                );
+          }
+          if (navigator.clipboard && window.isSecureContext)
+            navigator.clipboard.writeText(t).then(ok, old);
+          else old();
+        }
+        function lang(l) {
+          d.dataset.lang = l;
+          d.lang = l === "ar" ? "ar" : "en";
+          d.dir = l === "ar" ? "rtl" : "ltr";
+          $("[data-setlang]").forEach(function (b) {
+            b.setAttribute("aria-pressed", b.dataset.setlang === l);
+          });
+          document.title =
+            l === "ar" ? "ورشة Vibe Coding" : "Vibe Coding Workshop";
+        }
+        function theme(t) {
+          d.dataset.theme = t;
+          document.querySelector("meta[name=theme-color]").content =
+            t === "dark" ? "#001633" : "#ffffff";
+        }
+        function role(r) {
+          if (r) d.dataset.role = r;
+          $("[data-role]").forEach(function (b) {
+            if (b.tagName === "BUTTON")
+              b.setAttribute("aria-pressed", b.dataset.role === r);
+          });
+        }
+        function prog() {
+          var c = $(".done input"),
+            n = c.filter(function (i) {
+              var k = i.checked;
+              i.closest(".step").classList.toggle("ok", k);
+              return k;
+            }).length;
+          $(".count .n").forEach(function (x) {
+            x.textContent = n;
+          });
+          var p = document.querySelector(".prog");
+          p.setAttribute("aria-valuenow", n);
+          p.firstElementChild.style.width = (n / c.length) * 100 + "%";
+        }
+        $("[data-setlang]").forEach(function (b) {
+          b.onclick = function () {
+            lang(b.dataset.setlang);
+            set("lang", b.dataset.setlang);
+          };
+        });
+        document.querySelector(".theme").onclick = function () {
+          var t = d.dataset.theme === "dark" ? "light" : "dark";
+          theme(t);
+          set("theme", t);
+        };
+        $("button[data-role]").forEach(function (b) {
+          b.onclick = function () {
+            role(b.dataset.role);
+            set("role", b.dataset.role);
+          };
+        });
+        $("[data-save]").forEach(function (i) {
+          i.checked = get(i.dataset.save) === "1";
+          i.onchange = function () {
+            set(i.dataset.save, i.checked ? "1" : "0");
+            prog();
+          };
+        });
+        function ptext(p) {
+          return [].map
+            .call(p.childNodes, function (n) {
+              return n.nodeType === 1 && getComputedStyle(n).display === "none"
+                ? ""
+                : n.textContent;
+            })
+            .join("")
+            .trim();
+        }
+        $(".copy").forEach(function (b) {
+          b.onclick = function () {
+            copy(
+              ptext(b.parentNode.querySelector(".txt")),
+              "Prompt copied",
+              "الطلب اتنسخ",
+            );
+          };
+        });
+        $(".copyurl").forEach(function (b) {
+          b.onclick = function () {
+            copy(b.dataset.copy);
+          };
+        });
+        $(".copyrules").forEach(function (b) {
+          b.onclick = function () {
+            copy(
+              document.getElementById(b.dataset.for).value,
+              "Rules copied",
+              "القواعد اتنسخت",
+            );
+          };
+        });
+        var skill = null,
+          box = document.querySelector(".combo").closest("details");
+        function load() {
+          return skill
+            ? Promise.resolve(skill)
+            : fetch(RAW)
+                .then(function (r) {
+                  if (!r.ok) throw 0;
+                  return r.text();
+                })
+                .then(function (t) {
+                  return (skill = t.replace(/^---[\s\S]*?---\s*/, ""));
+                });
+        }
+        box.addEventListener("toggle", function () {
+          if (box.open) load().catch(function () {});
+        });
+        $(".combo").forEach(function (b) {
+          b.onclick = function () {
+            var p = document.querySelector(
+              "#cafe ." + (b.dataset.l === "en" ? "e" : "a") + " .txt",
+            ).lastChild.textContent;
+            function go(t) {
+              copy(
+                "Follow these design instructions:\n\n" +
+                  t.trim() +
+                  "\n\n---\n\nNow do this task:\n\n" +
+                  p,
+                "Skill and prompt copied",
+                "المهارة والطلب اتنسخوا",
+              );
+            }
+            if (skill) go(skill);
+            else
+              load().then(go, function () {
+                say(
+                  "The skill text didn’t load. Check your internet and try again.",
+                  "نص المهارة ما اتحمّلش. راجع النت وجرّب تاني.",
+                );
+              });
+          };
+        });
+        lang(d.dataset.lang);
+        theme(d.dataset.theme);
+        role(d.dataset.role);
+        prog();
+      })();
+    </script>
+  </body>
+</html>
