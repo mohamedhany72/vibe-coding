@@ -1,6 +1,6 @@
 # Vibe Coding Workshop
 
-A follow-along website for a one-hour vibe coding workshop. Students with little or no technical background use it to build their first website and quiz with AI, step by step.
+A follow-along website for a one-hour vibe coding workshop. Students with little or no technical background use it to build their first website and their own project with AI, step by step.
 
 **Live site:** https://YOUR-USERNAME.github.io/YOUR-REPO/
 
@@ -17,7 +17,7 @@ A follow-along website for a one-hour vibe coding workshop. Students with little
 
 1. **A café website in Lovable.** They work in pairs: one builds without an AI skill, the other builds with one, then they compare the results.
 2. **Their own AI skill.** They edit a few simple rules and use them on their website.
-3. **A quiz in Bolt.** The same way of thinking with a different tool.
+3. **Their own project in Lovable or Bolt.** An application that solves a real problem, improves a process or makes a business more efficient, then gets published.
 
 ## Features
 
